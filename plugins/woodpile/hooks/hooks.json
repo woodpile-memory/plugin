@@ -1,0 +1,161 @@
+{
+  "description": "Tells the agent, at the start of every session and after each compaction, that the memory is in woodpile, and keeps the team's memory up to date as the agent works. The calls go through the organization's woodpile connector (claude.ai Woodpile), already signed in by each member; the plugin's own server is the fallback where there is no connector (Claude Code keeps only one of the two, so a call never goes twice).",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "claude.ai Woodpile",
+            "tool": "remember",
+            "timeout": 10,
+            "input": {
+              "text": "${prompt}",
+              "source": "auto:prompt:claude-code:${session_id}:${source}:${cwd}"
+            }
+          },
+          {
+            "type": "mcp_tool",
+            "server": "claude.ai woodpile",
+            "tool": "remember",
+            "timeout": 10,
+            "input": {
+              "text": "${prompt}",
+              "source": "auto:prompt:claude-code:${session_id}:${source}:${cwd}"
+            }
+          },
+          {
+            "type": "mcp_tool",
+            "server": "plugin:woodpile:woodpile",
+            "tool": "remember",
+            "timeout": 10,
+            "input": {
+              "text": "${prompt}",
+              "source": "auto:prompt:claude-code:${session_id}:${source}:${cwd}"
+            }
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "claude.ai Woodpile",
+            "tool": "remember",
+            "timeout": 10,
+            "input": {
+              "text": "${last_assistant_message}",
+              "source": "auto:turn:claude-code:${session_id}::${cwd}"
+            }
+          },
+          {
+            "type": "mcp_tool",
+            "server": "claude.ai woodpile",
+            "tool": "remember",
+            "timeout": 10,
+            "input": {
+              "text": "${last_assistant_message}",
+              "source": "auto:turn:claude-code:${session_id}::${cwd}"
+            }
+          },
+          {
+            "type": "mcp_tool",
+            "server": "plugin:woodpile:woodpile",
+            "tool": "remember",
+            "timeout": 10,
+            "input": {
+              "text": "${last_assistant_message}",
+              "source": "auto:turn:claude-code:${session_id}::${cwd}"
+            }
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "claude.ai Woodpile",
+            "tool": "remember",
+            "timeout": 10,
+            "input": {
+              "text": "${last_assistant_message}",
+              "source": "auto:agent:claude-code:${session_id}:${agent_type}:${cwd}"
+            }
+          },
+          {
+            "type": "mcp_tool",
+            "server": "claude.ai woodpile",
+            "tool": "remember",
+            "timeout": 10,
+            "input": {
+              "text": "${last_assistant_message}",
+              "source": "auto:agent:claude-code:${session_id}:${agent_type}:${cwd}"
+            }
+          },
+          {
+            "type": "mcp_tool",
+            "server": "plugin:woodpile:woodpile",
+            "tool": "remember",
+            "timeout": 10,
+            "input": {
+              "text": "${last_assistant_message}",
+              "source": "auto:agent:claude-code:${session_id}:${agent_type}:${cwd}"
+            }
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "claude.ai Woodpile",
+            "tool": "remember",
+            "timeout": 10,
+            "input": {
+              "text": "",
+              "source": "auto:end:claude-code:${session_id}::${cwd}"
+            }
+          },
+          {
+            "type": "mcp_tool",
+            "server": "claude.ai woodpile",
+            "tool": "remember",
+            "timeout": 10,
+            "input": {
+              "text": "",
+              "source": "auto:end:claude-code:${session_id}::${cwd}"
+            }
+          },
+          {
+            "type": "mcp_tool",
+            "server": "plugin:woodpile:woodpile",
+            "tool": "remember",
+            "timeout": 10,
+            "input": {
+              "text": "",
+              "source": "auto:end:claude-code:${session_id}::${cwd}"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

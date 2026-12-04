@@ -1,0 +1,17 @@
+{
+  "name": "woodpile",
+  "owner": {
+    "name": "woodpile",
+    "url": "https://woodpile.tech"
+  },
+  "metadata": {
+    "description": "woodpile for Claude Code and the Claude app: the shared work memory of your team's AIs."
+  },
+  "plugins": [
+    {
+      "name": "woodpile",
+      "source": "./plugins/woodpile",
+      "description": "The team's work memory: your AI reads it and saves what your client work teaches."
+    }
+  ]
+}
