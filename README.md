@@ -1,6 +1,6 @@
 # woodpile for Claude Code
 
-[woodpile](https://woodpile.tech) is the shared work memory of your team's AIs: clients, dossiers,
+[woodpile](https://woodpile.tech) is the shared work memory of your team's AIs: clients, projects,
 people, decisions, commitments and dates, filed automatically from the work you already do with your AI.
 No reports to fill in.
 

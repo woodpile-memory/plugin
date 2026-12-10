@@ -1,9 +1,9 @@
 # woodpile plugin for Claude Code and Claude (chat and Cowork)
 
-Gives your AI the team's work memory over MCP: clients, dossiers, people, decisions, problems,
+Gives your AI the team's work memory over MCP: clients, projects, people, decisions, problems,
 commitments, figures and dates, with sources. The AI reads it with `ls`, `read`, `grep`, `recall`,
 `reflect` and `query`, and keeps what the work teaches with one governed `write` (plus `remember`,
-`import` for sources and `revert` to undo). Nobody fills in reports: dossier follow-up comes from
+`import` for sources and `revert` to undo). Nobody fills in reports: project follow-up comes from
 the work done with the AI.
 
 ## What it does where
@@ -19,13 +19,13 @@ else works there.
 
 ## Contents
 
-- **`woodpile-memory`** (background skill): fires after any work for a client or dossier (a message
+- **`woodpile-memory`** (background skill): fires after any work for a client or project (a message
   or mail sent, a quote, minutes, a decision, a date, a new contact) to save it at the end of the answer,
-  without being asked, and on any question about a client or dossier. It says how to answer (complete,
+  without being asked, and on any question about a client or project. It says how to answer (complete,
   dated, sourced, no guessing) and how to record (check what exists, one fact per record, a table row
   for anything with a status and an owner).
-- **`/woodpile:import <folder> [project]`**: puts a local folder of files (pdf, docx, xlsx,
-  pptx…) into a project. Files go straight to the server with curl, never through the
+- **`/woodpile:import <folder> [memory]`**: puts a local folder of files (pdf, docx, xlsx,
+  pptx…) into a memory. Files go straight to the server with curl, never through the
   conversation; visuals are described; the report says what came in.
 - **`/woodpile:onboard [project] [topic]`**: the onboarding pack, each line sourced by document and date.
 - **`/woodpile:since <date> [project]`**: what changed since a date.
@@ -35,9 +35,8 @@ Every skill pre-approves the six read tools and never a write: the first write a
 
 - **Session start hook** (Claude Code): tells the agent that the team memory is in woodpile and that
   client work is saved there. A `.woodpile` file in the repository (or any folder above) names the
-  project, as `ls /` shows it; the agent then starts from that project's `brief.md`. Nobody has to
-  write it: with one project the agent takes it from `ls /`; with several, it asks once and saves the
-  answer there (commit it to share it):
+  project the folder is about; the agent then recalls it before answering. Nobody has to write it: it
+  only helps when the folder's name does not say it (commit it to share it):
 
   ```
   # woodpile project of this repository

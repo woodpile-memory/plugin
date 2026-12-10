@@ -1,13 +1,13 @@
 ---
 name: woodpile-memory
-description: The team's work memory (woodpile). Use right after any work done for a client or dossier (an email or message written or sent, a quote, minutes, a deliverable, a decision, a date or deadline, a new contact, a follow-up asked of someone) to save it at the end of the answer, without being asked; and whenever a question is about a client, a project, its people, decisions, planning, risks or documents.
+description: The team's work memory (woodpile). Use right after any work done for a client or project (an email or message written or sent, a quote, minutes, a deliverable, a decision, a date or deadline, a new contact, a follow-up asked of someone) to save it at the end of the answer, without being asked; and whenever a question is about a client, a project, its people, decisions, planning, risks or documents.
 user-invocable: false
 allowed-tools: mcp__plugin_woodpile_woodpile__ls mcp__plugin_woodpile_woodpile__read mcp__plugin_woodpile_woodpile__grep mcp__plugin_woodpile_woodpile__recall mcp__plugin_woodpile_woodpile__reflect mcp__plugin_woodpile_woodpile__query
 ---
 
-# Working with the team's project memory
+# Working with the team's memory
 
-The `woodpile` MCP server holds the mission's meetings, documents, client databases and what
+The `woodpile` MCP server holds the clients' and projects' meetings, documents, client databases and what
 teammates recorded. Answers built on it are reused by colleagues: accuracy first.
 
 ## Answering
@@ -28,13 +28,16 @@ teammates recorded. Answers built on it are reused by colleagues: accuracy first
 
 ## Recording
 
-**Save without being asked.** Users rarely say "remember". After any work for a client or dossier
+**Save without being asked.** Users rarely say "remember". After any work for a client or project
 (a message sent on Slack or by mail, a quote, minutes, a decision, a kickoff to confirm, a new
 contact), write what a teammate would want to know next week, in the same turn, once you have answered:
 who, what was done or decided, the next step and its date. Say in a few words what you saved.
 
-What you write is in force at once for the whole team, signed by the user: record only what the
-session established, with its source and date, never secrets or unverified claims.
+What you write is in force at once for everyone who reads the memory it goes to, signed by the user:
+record only what the session established, with its source and date, never secrets or unverified claims.
+
+- **The right memory** (`ls /` lists them): team work goes to the shared memory; something personal, to
+  the private one (`private: true`); what a restricted memory is for goes there, never in the shared one.
 
 - **Check what exists first** (`ls`, `recall`) and **update rather than duplicate**: `write` to the
   path `ls` shows gives that record a new version.

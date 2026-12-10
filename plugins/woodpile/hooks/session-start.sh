@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SessionStart: what Claude Code adds to the agent's context before the first prompt (plain stdout).
-# A `.woodpile` file in this folder or above names the project, as `ls /` shows it in woodpile.
+# A `.woodpile` file in this folder or above names the project this folder is about.
 
 # Windows: before 0.6.7 this hook could loop forever (`dirname C:` is `C:`). Stop those old loops,
 # in the background, so nobody has to: a bash running session-start.sh for more than 2 minutes.
@@ -29,12 +29,11 @@ while [ -n "$dir" ] && [ "$depth" -lt 64 ]; do
   depth=$((depth + 1))
 done
 
-echo "woodpile holds this team's shared memory of its client dossiers (decisions, people, planning, risks, documents, client tables), served by the woodpile MCP tools."
+echo "woodpile holds this team's shared memory of its clients and projects (decisions, people, planning, risks, documents, client tables), served by the woodpile MCP tools."
 if [ -n "$project" ]; then
-  echo "This folder is the woodpile project \"$project\". For any question about this mission, read that project's brief.md in woodpile first (ls / shows the projects), then recall from it before answering, and cite what you use."
+  echo "This folder is about the project \"$project\". For any question about this mission, recall \"$project\" in woodpile before answering, and cite what you use."
 else
-  echo "When a question is about a client mission, look there before answering or guessing: ls / lists the projects, and each project's brief.md is the place to start."
-  echo "If ls / shows one project, it is this folder's. If it shows several and the question does not say which, ask the user once, then save the name, as ls / shows it, on one line in a .woodpile file at the root of this folder, so the next sessions know."
+  echo "When a question is about a client, a project or its people, recall it there before answering or guessing: one recall covers every memory the user can read."
 fi
-echo "After any work for a client or dossier (a message or mail sent, a quote, minutes, a decision, a date, a new contact), save it in woodpile in the same turn, without being asked."
+echo "After any work for a client or project (a message or mail sent, a quote, minutes, a decision, a date, a new contact), save it in woodpile in the same turn, without being asked."
 echo "The woodpile-memory skill has the rules for reading and writing it."

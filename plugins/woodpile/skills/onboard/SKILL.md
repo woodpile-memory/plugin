@@ -8,8 +8,8 @@ allowed-tools: mcp__plugin_woodpile_woodpile__ls mcp__plugin_woodpile_woodpile__
 Build an onboarding pack for a teammate joining this mission, from the woodpile memory only,
 following the woodpile-memory skill (freshness, trust, citations). Topic: $ARGUMENTS
 
-If several projects are granted (`ls /`) and $ARGUMENTS names none, ask which one, listing them, and
-stop. Start from the project's `brief.md`; `query` gives counts and current statuses of backlog, risks
+If $ARGUMENTS names no project, ask which one, listing those of `records/project/`, and stop. Start by
+recalling the project and reading its record with what is linked to it; `query` gives counts and current statuses of backlog, risks
 and test campaigns.
 
 Write, in the user's language, concise, each line sourced by document and date (or the record's title):
