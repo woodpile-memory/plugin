@@ -42,6 +42,12 @@ record only what the session established, with its source and date, never secret
 - **Check what exists first** (`ls`, `recall`) and **update rather than duplicate**: `write` to the
   path `ls` shows gives that record a new version.
 - **One fact per record**, with its `source` and `date`.
+- **A task is a commitment, not a step.** Write one only when it would be missed if nobody did it:
+  someone waits for it or must be chased, its day was agreed, it commits money or a contract, it is
+  about security or an access, or a client's project needs it. Small steps (push a commit, read your
+  own draft again, clean up test data) stay in the account of the work done, even with a day. The steps towards
+  one result are one task: look at the open ones first (`recall`), and complete the one on the same
+  subject instead of adding another.
 - **Anything with a status and an owner is a table row** (backlog, risks, tickets): `write` to
   `tables/<table>.csv` with only the columns that changed; the status takes the team's own value.
 - A mistake: `revert` with the write id you got back.
