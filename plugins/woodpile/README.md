@@ -49,6 +49,12 @@ Every skill pre-approves the six read tools and never a write: the first write a
   AI are taken out first; turns too short to matter ("ok") are skipped. The hooks reuse the plugin's
   MCP connection (no key to set); until the plugin is signed in (`/mcp`) they log a non-blocking
   "not connected" error. Captures show in the woodpile app, and every record can be undone. To turn it off, disable the plugin or its hooks (`/hooks`).
+- **What was left to the user** (same hooks): a mail the AI drafted, the user sends it from their mailbox,
+  where woodpile sees nothing. So the AI asks, in one short question, whether it is done: when the
+  user says goodbye ("merci, c'est tout"), else when they come back (a new session, or after half an
+  hour away). At most three tasks at a time, each asked about twice at most, a day apart. Claude Code cannot hold a
+  session back when its window is closed, hence the question on return. In the Claude app, which
+  does not run the hooks, the skill asks for the question at goodbye.
 - **The project of the work**: each turn carries the working folder. woodpile ties a folder to the
   project its first clear capture is about (or the project its name names: `site-durand` → "Site
   Durand"), and remembers the project of each session. The tie is personal (it lives on your private

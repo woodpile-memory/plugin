@@ -36,4 +36,5 @@ else
   echo "When a question is about a client, a project or its people, recall it there before answering or guessing: one recall covers every memory the user can read."
 fi
 echo "After any work for a client or project (a message or mail sent, a quote, minutes, a decision, a date, a new contact), save it in woodpile in the same turn, without being asked."
+echo "When the user says goodbye and you left them something to do themselves (a mail you drafted and they send), ask in one short question whether it is done, and save the answer (status done)."
 echo "The woodpile-memory skill has the rules for reading and writing it."

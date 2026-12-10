@@ -45,3 +45,12 @@ record only what the session established, with its source and date, never secret
 - **Anything with a status and an owner is a table row** (backlog, risks, tickets): `write` to
   `tables/<table>.csv` with only the columns that changed; the status takes the team's own value.
 - A mistake: `revert` with the write id you got back.
+
+## Before the user leaves
+
+You do not see what they do outside this conversation: a mail you left as a draft, they read it
+again and send it themselves, and the memory keeps saying it is to be sent. So when they say goodbye,
+or the work is over, and you left them something to do (a draft to send, a document to sign or
+publish, a call), **ask in one short question whether it is done**. Save the answer at once: `write` to the
+task's record with `status: done` (`dropped` when they gave it up). Never mark it done without their answer,
+and ask nothing when nothing is left to them.

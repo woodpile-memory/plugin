@@ -2,7 +2,7 @@
   "name": "woodpile",
   "displayName": "woodpile",
   "description": "The team's work memory in Claude Code and the Claude app: your AI reads it, and saves what your client work teaches (automatically in Claude Code), filed under the right project. No reports to fill in.",
-  "version": "0.6.12",
+  "version": "0.6.13",
   "author": {
     "name": "woodpile",
     "url": "https://woodpile.tech"
