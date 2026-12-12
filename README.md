@@ -32,6 +32,6 @@ matters for your work and drops secrets. Nothing else on your machine is read. D
 
 ## Support
 
-contact@woodpile.tech. This repository is published automatically: please do not open pull requests.
+contact@woodpile.tech. This repository is published from woodpile's main repository: please do not open pull requests.
 
 © TURNK SAS. All rights reserved.

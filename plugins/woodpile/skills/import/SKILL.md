@@ -18,7 +18,7 @@ What you cannot guess:
 
 - **Memory.** `ls /` now, even if you listed the memories earlier: signing in again changes them. If
   several can be written to and none is named, ask which one, listing them with who reads each, and stop.
-  Pass it as `project` to every `import` call.
+  Pass it as `memory` to every `import` call.
 - **A link (Google Drive, SharePoint…):** woodpile does not read links: ask the user for the
   downloaded folder.
 - **Names.** Name each file by its path below the folder, folders joined with " - "
