@@ -45,7 +45,9 @@ Every skill pre-approves the six read tools and never a write: the first write a
 
 - **Work journal** (Claude Code; `UserPromptSubmit`, `Stop`, `SubagentStop` and `SessionEnd` hooks, type `mcp_tool`):
   at each message woodpile reminds the AI, unseen by the user, to keep short notes on what the turn
-  did or learned about the work, and files them in the memory. Secrets and instructions to an
+  did or learned about the work, and files them in the memory. When a turn did real work and the AI saved
+  nothing, woodpile asks it at the turn's end to save it (one short extra step, plugin 0.6.18 on), or to
+  end at once when nothing in it lasts; Claude Code may show that request as a "Stop hook" line. Secrets and instructions to an
   AI are taken out first; turns too short to matter ("ok") are skipped. The hooks reuse the plugin's
   MCP connection (no key to set); until the plugin is signed in (`/mcp`) they log a non-blocking
   "not connected" error. Captures show in the woodpile app, and every record can be undone. To turn it off, disable the plugin or its hooks (`/hooks`).

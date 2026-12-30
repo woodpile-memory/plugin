@@ -59,7 +59,7 @@
             "timeout": 10,
             "input": {
               "text": "${last_assistant_message}",
-              "source": "auto:turn:claude-code:${session_id}::${cwd}"
+              "source": "auto:turn:claude-code:${session_id}:${stop_hook_active}:${cwd}"
             }
           },
           {
@@ -69,7 +69,7 @@
             "timeout": 10,
             "input": {
               "text": "${last_assistant_message}",
-              "source": "auto:turn:claude-code:${session_id}::${cwd}"
+              "source": "auto:turn:claude-code:${session_id}:${stop_hook_active}:${cwd}"
             }
           },
           {
@@ -79,7 +79,7 @@
             "timeout": 10,
             "input": {
               "text": "${last_assistant_message}",
-              "source": "auto:turn:claude-code:${session_id}::${cwd}"
+              "source": "auto:turn:claude-code:${session_id}:${stop_hook_active}:${cwd}"
             }
           }
         ]
