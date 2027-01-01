@@ -48,8 +48,8 @@ record only what the session established, with its source and date, never secret
   own draft again, clean up test data) stay in the account of the work done, even with a day. The steps towards
   one result are one task: look at the open ones first (`recall`), and complete the one on the same
   subject instead of adding another.
-- **Anything with a status and an owner is a table row** (backlog, risks, tickets): `write` to
-  `tables/<table>.csv` with only the columns that changed; the status takes the team's own value.
+- **Tables** (`tables/<table>.csv`) come from imported documents: read and `query` them, never write
+  to them; what changed (a task done, a risk settled) is written as a record.
 - A mistake: `revert` with the write id you got back.
 
 ## Before the user leaves

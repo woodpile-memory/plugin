@@ -85,42 +85,6 @@
         ]
       }
     ],
-    "SubagentStop": [
-      {
-        "hooks": [
-          {
-            "type": "mcp_tool",
-            "server": "claude.ai Woodpile",
-            "tool": "remember",
-            "timeout": 10,
-            "input": {
-              "text": "${last_assistant_message}",
-              "source": "auto:agent:claude-code:${session_id}:${agent_type}:${cwd}"
-            }
-          },
-          {
-            "type": "mcp_tool",
-            "server": "claude.ai woodpile",
-            "tool": "remember",
-            "timeout": 10,
-            "input": {
-              "text": "${last_assistant_message}",
-              "source": "auto:agent:claude-code:${session_id}:${agent_type}:${cwd}"
-            }
-          },
-          {
-            "type": "mcp_tool",
-            "server": "plugin:woodpile:woodpile",
-            "tool": "remember",
-            "timeout": 10,
-            "input": {
-              "text": "${last_assistant_message}",
-              "source": "auto:agent:claude-code:${session_id}:${agent_type}:${cwd}"
-            }
-          }
-        ]
-      }
-    ],
     "SessionEnd": [
       {
         "hooks": [

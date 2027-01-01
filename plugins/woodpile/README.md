@@ -22,8 +22,8 @@ else works there.
 - **`woodpile-memory`** (background skill): fires after any work for a client or project (a message
   or mail sent, a quote, minutes, a decision, a date, a new contact) to save it at the end of the answer,
   without being asked, and on any question about a client or project. It says how to answer (complete,
-  dated, sourced, no guessing) and how to record (check what exists, one fact per record, a table row
-  for anything with a status and an owner).
+  dated, sourced, no guessing) and how to record (check what exists, one fact per record; tables come
+  from imported documents and are only read).
 - **`/woodpile:import <folder> [memory]`**: puts a local folder of files (pdf, docx, xlsx,
   pptx…) into a memory. Files go straight to the server with curl, never through the
   conversation; visuals are described; the report says what came in.
@@ -43,7 +43,7 @@ Every skill pre-approves the six read tools and never a write: the first write a
   Site Durand
   ```
 
-- **Work journal** (Claude Code; `UserPromptSubmit`, `Stop`, `SubagentStop` and `SessionEnd` hooks, type `mcp_tool`):
+- **Work journal** (Claude Code; `UserPromptSubmit`, `Stop` and `SessionEnd` hooks, type `mcp_tool`):
   at each message woodpile reminds the AI, unseen by the user, to keep short notes on what the turn
   did or learned about the work, and files them in the memory. When a turn did real work and the AI saved
   nothing, woodpile asks it at the turn's end to save it (one short extra step, plugin 0.6.18 on), or to
